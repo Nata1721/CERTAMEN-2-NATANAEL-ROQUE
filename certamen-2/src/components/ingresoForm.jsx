@@ -42,16 +42,25 @@ function IngresoForm({ingresarVenta = () =>{}}) {
         <Toast ref={toast}/>
         <Messages ref={msg} />
         <Panel>
-            <div>
-                <Dropdown value={dia} onChange={(e) => setDia(e.value)} options={dias} optionLabel="dia" 
-            placeholder="Seleccione un día" className="w-full md:w-14rem" />
+            <div className="row">
+                <div className="col-9 mb-3">
+                    <Dropdown value={dia} onChange={(e) => setDia(e.value)} options={dias} optionLabel="dia" 
+                placeholder="Seleccione un día" className="w-full md:w-14rem" />
+                </div>
+                
+                <div className="col-3 mb-3">
+                    <SelectButton value={pago} onChange={(e) => setPago(e.value)} options={tipoPago} />
+                </div>
             
-            <SelectButton value={pago} onChange={(e) => setPago(e.value)} options={tipoPago} />
+                
 
             </div>
+                
+
             
             
-            <div className="flex-auto">
+            
+            <div className="flex-auto mb-3">
                 <label htmlFor="minmax-buttons" className="font-bold block mb-2">Cantidad de entradas</label>
                 <InputNumber inputId="minmax-buttons" value={cantidad} onValueChange={(e) => setCantidad(e.value)}  showButtons min={1} max={10} />
             </div>
@@ -66,8 +75,9 @@ function IngresoForm({ingresarVenta = () =>{}}) {
                 <ListBox value={pelicula} onChange={(e) => setPelicula(e.value)} options={listaPelis} className="w-full md:w-14rem" />
             </div>
         </Panel>
-        <Button label="Ingresar Venta" onClick={clickBoton}/>
-    
+        <div className="card flex justify-content-center"> 
+            <Button label="Ingresar Venta" onClick={clickBoton}/>
+        </div>
         
         
         </>
