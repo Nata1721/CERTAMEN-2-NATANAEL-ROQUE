@@ -33,7 +33,7 @@ function IngresoForm({ingresarVenta = () =>{}}) {
             toast.current.show({severity:"success", summary: "Venta realizada", detail: "Se ha realizado la venta con éxito"})
             return;
         }
-        msg.current.show({ id: '1', sticky: true, severity: 'info', summary: 'Info', detail: 'El campo ciudad no puede estar vacío', closable: true });
+        msg.current.show({ id: '1', sticky: true, severity: 'Error', summary: 'Venta no registrada', detail: 'El campo ciudad no puede estar vacío', closable: true });
     }
 
 
